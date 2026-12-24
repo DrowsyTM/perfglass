@@ -1,0 +1,36 @@
+[project]
+name = "perfglass"
+version = "0.3.0"
+description = "Windows performance diagnostics for MCP clients and the command line"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.3,<3",
+    "nvidia-ml-py==13.620.70",
+    "psutil>=7.2.2,<8",
+    "pywin32>=312; sys_platform == 'win32'",
+    "pydantic>=2.12,<3",
+]
+
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Repository = "https://github.com/DrowsyTM/perfglass"
+
+[project.scripts]
+perfglass = "perfglass.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.10"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+source-include = ["guides/**", "notes/**", "tests/*.py", "uv.lock"]
